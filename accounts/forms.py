@@ -1,0 +1,28 @@
+
+from django import forms
+from django.contrib.auth.forms import UserCreationForm
+from .models import User
+
+
+class RegisterForm(UserCreationForm):
+
+    email = forms.EmailField(required=True)
+
+    role = forms.ChoiceField(
+        choices=[
+            ('CUSTOMER', 'Customer'),
+            ('SELLER', 'Seller'),
+        ]
+    )
+
+    class Meta:
+        model = User
+        fields = [
+            'username',
+            'first_name',
+            'last_name',
+            'email',
+            'role',
+            'password1',
+            'password2'
+        ]
